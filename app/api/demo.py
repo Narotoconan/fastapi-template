@@ -26,7 +26,9 @@ async def get_user_list_api(
     """分页查询用户列表 — 演示分页响应"""
     # 模拟数据
     total = 56
-    datas = [{"name": fake.name(), "email": fake.email(), "date": fake.date_time()} for _ in range(pagination.page_size)]
+    datas = [
+        {"name": fake.name(), "email": fake.email(), "date": fake.date_time()} for _ in range(pagination.page_size)
+    ]
 
     return PageResponseSchema.ok(data=datas, total=total, page=pagination.page, page_size=pagination.page_size)
 
@@ -50,7 +52,7 @@ async def get_user_detail_api(user_id: int = Query(..., description="用户ID"))
 
 
 @router_demo.get("/export", summary="导出用户(二进制文件)")
-async def export_user_api():
+async def export_user_api() -> StreamingResponse:
     """
     导出用户数据为 CSV — 演示二进制文件返回
 
@@ -72,7 +74,9 @@ async def export_user_api():
 
 
 @router_demo.get("/error-demo", summary="异常演示")
-async def error_demo_api(error_type: str = Query(default="biz", description="biz / auth / internal")):
+async def error_demo_api(
+    error_type: str = Query(default="biz", description="biz / auth / internal"),
+) -> ResponseSchema:
     """手动触发不同类型异常 — 仅供开发调试"""
     if error_type == "biz":
         raise BizException(ErrorCode.FAIL, message="这是一个业务异常示例")
@@ -87,7 +91,7 @@ async def error_demo_api(error_type: str = Query(default="biz", description="biz
 
 
 @router_demo.get("/search", summary="用户搜索")
-async def search_user(params: Annotated[UserSearch, Query()]):
+async def search_user(params: Annotated[UserSearch, Query()]) -> ResponseSchema:
     return ResponseSchema.ok(data=params.model_dump())
 
 

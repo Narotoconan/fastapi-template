@@ -80,7 +80,7 @@ async def validation_exception_handler(_request: Request, exc: Exception) -> JSO
     Pydantic / FastAPI 参数校验异常处理
 
     取第一条校验错误翻译为中文消息写入 message，result 返回空对象。
-    多条错误时仅展示第一条，避免信息过载；完整错误列表通过日志记录。
+    多条错误时仅展示第一条，避免信息过载；日志同样只记录请求路径和首条中文错误。
     """
     _exc = cast(RequestValidationError, exc)
     # 过滤 Pydantic v2 默认注入的官方文档链接字段，减少日志噪音

@@ -5,9 +5,9 @@ Redis 缓存键前缀定义
 格式: {PROJECT_PREFIX}:{MODULE}:{SUB_KEY}:{RESOURCE_ID}
 
 示例:
-  anda_erp:user:profile:1
-  anda_erp:order:pending:O001
-  anda_erp:payment:invoice:INV001
+  template:user:profile:1
+  template:order:pending:O001
+  template:payment:invoice:INV001
 """
 
 
@@ -21,7 +21,7 @@ class RedisPrefixes:
     使用示例:
         key = f'{RedisPrefixes.USER_PROFILE}:1'
         await redis.set(key, user_data)
-        # Redis 中: anda_erp:user:profile:1
+        # REDIS_PREFIX 使用默认值时，Redis 中: template:user:profile:1
     """
 
     USER_SETTINGS = "user:settings"

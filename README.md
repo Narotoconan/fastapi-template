@@ -162,7 +162,7 @@ fastapi-template/
 
 ## 配置
 
-完整、带注释的变量清单位于 [`.env.example`](.env.example)，Docker 专用示例位于
+主要、带注释的变量清单位于 [`.env.example`](.env.example)，Docker 专用示例位于
 [`.env.docker.example`](.env.docker.example)。配置按模块拆分在 [`config/`](config/) 中，
 并由 `config.settings.get_settings()` 缓存聚合。
 
