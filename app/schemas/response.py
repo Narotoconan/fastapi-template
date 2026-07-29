@@ -9,7 +9,7 @@
     return ResponseSchema.ok(data={"id": 1}, message="操作成功")
 
     # 分页响应
-    return PageResponseSchema.ok(items=user_list, total=100, page=1, page_size=10)
+    return PageResponseSchema.ok(data=user_list, total=100, page=1, page_size=10)
 
     # 错误响应(通常由异常处理器自动构建，无需手动使用)
     return ResponseSchema.fail(message="参数错误", code=ErrorCode.FAIL)

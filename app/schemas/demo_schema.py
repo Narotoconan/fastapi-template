@@ -5,7 +5,8 @@
     1. 枚举定义在 app/enums/ 下，Schema / Model / Service 三层共用，不重复定义
     2. BaseSchema 已配置 use_enum_values=True：
        - 入参校验：自动验证值是否在枚举范围内，非法值直接 422
-       - 出参序列化：model_dump() / JSON 响应自动提取 .value（int/str），无需手动转换
+       - 出参序列化：API JSON / model_dump(mode="json") 输出 .value（int/str）
+       - 普通 model_dump() 对未经校验的默认枚举值不保证转换；需要时为字段启用 validate_default
     3. FastAPI 会根据枚举类型自动生成 OpenAPI 文档的 enum 约束，无需额外描述
 """
 
