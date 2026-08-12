@@ -333,6 +333,22 @@ docker compose --env-file .env.docker down
 
 ## 开发与验证
 
+首次克隆仓库并完成依赖同步后，安装 Git 提交前检查：
+
+```bash
+uv sync --locked
+uv run pre-commit install
+```
+
+提交时会自动检查合并冲突、大文件、私钥、YAML / TOML 语法、`uv.lock` 同步状态，以及 Ruff 格式和
+代码规范。需要手工检查全部文件时运行：
+
+```bash
+uv run pre-commit run --all-files
+```
+
+完整验证命令：
+
 ```bash
 uv run ruff format .
 uv run ruff check .
